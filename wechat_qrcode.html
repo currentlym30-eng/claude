@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微信二维码</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f0f0f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 50px 35px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .card h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+        #qrcode {
+            display: inline-block;
+            padding: 16px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        #qrcode img {
+            display: block;
+        }
+        .footer {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #07C160;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .footer svg {
+            width: 22px;
+            height: 22px;
+            fill: #07C160;
+        }
+        .input-group {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .input-group input {
+            padding: 10px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 260px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #07C160;
+        }
+        .input-group button {
+            padding: 10px 20px;
+            background: #07C160;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .input-group button:hover {
+            background: #06ad56;
+        }
+        .download-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 24px;
+            background: #f5f5f5;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .download-btn:hover {
+            background: #e8e8e8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>微信 · WeChat</h1>
+        <p>扫一扫，连接世界</p>
+        <div id="qrcode"></div>
+        <div class="footer">
+            <svg viewBox="0 0 24 24"><path d="M8.5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 20c-4.42 0-8-3.36-8-7.5S7.58 5 12 5s8 3.36 8 7.5c0 1.84-.77 3.52-2.04 4.84L19 21l-3.76-1.96C13.94 19.67 13 20 12 20z"/></svg>
+            微信绿色 · #07C160
+        </div>
+        <div class="input-group">
+            <input type="text" id="urlInput" value="https://weixin.qq.com" placeholder="输入链接生成二维码" />
+            <button onclick="generateQR()">生成</button>
+        </div>
+        <a class="download-btn" onclick="downloadQR()">⬇ 下载二维码</a>
+    </div>
+
+    <script>
+        let qr = null;
+
+        function generateQR(text) {
+            const url = text || document.getElementById('urlInput').value.trim() || 'https://weixin.qq.com';
+            document.getElementById('urlInput').value = url;
+
+            const container = document.getElementById('qrcode');
+            container.innerHTML = '';
+
+            qr = new QRCode(container, {
+                text: url,
+                width: 220,
+                height: 220,
+                colorDark: '#07C160',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = 'wechat_qrcode.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 初始生成
+        generateQR('https://weixin.qq.com');
+    </script>
+</body>
+</html>
